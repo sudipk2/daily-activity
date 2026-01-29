@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weekly Summary</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">LifeTracker</div>
+  <ul>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="daily.html">Daily</a></li>
+    <li><a href="weekly.html">Weekly</a></li>
+    <li><a href="progress.html">Progress</a></li>
+    <li><a href="gym.html">Gym</a></li>
+
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h2>This Week</h2>
+    <pre id="summary"></pre>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+const s = getCurrentWeekSummary();
+document.getElementById("summary").innerText =
+`Money: ₹${s.money}
+Study: ${s.study} hrs
+Workout: ${s.workout} mins
+Steps: ${s.steps}`;
+</script>
+
+</body>
+</html>

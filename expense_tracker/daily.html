@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daily Activity</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">LifeTracker</div>
+  <ul>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="daily.html">Daily</a></li>
+    <li><a href="weekly.html">Weekly</a></li>
+    <li><a href="progress.html">Progress</a></li>
+    <li><a href="gym.html">Gym</a></li>
+
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <h2>Daily Activity</h2>
+
+    <label>Money Spent (₹)</label>
+    <input id="money" type="number">
+
+    <label>Study Time (hours)</label>
+    <input id="study" type="number">
+
+    <label>Workout / Cardio (minutes)</label>
+    <input id="workout" type="number">
+
+    <h3>Gym Exercises</h3>
+
+<label>Exercise Name</label>
+<input id="exercise" list="exerciseList" placeholder="e.g. Bench Press">
+
+<datalist id="exerciseList">
+  <option value="Bench Press">
+  <option value="Squat">
+  <option value="Deadlift">
+  <option value="Pull Up">
+  <option value="Shoulder Press">
+  <option value="Bicep Curl">
+</datalist>
+
+<label>Sets</label>
+<input id="sets" type="number">
+
+<label>Reps</label>
+<input id="reps" type="number">
+
+<label>Weight (kg)</label>
+<input id="weight" type="number">
+
+<button type="button" onclick="addExercise()">Add Exercise</button>
+
+<div id="exerciseHint" style="margin-top:10px;color:#555;"></div>
+
+
+    <label>Steps</label>
+    <input id="steps" type="number">
+
+    <button onclick="save()">Save Today</button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+let todayExercises = [];
+
+function addExercise() {
+    const name = exercise.value;
+    const s = +sets.value;
+    const r = +reps.value;
+    const w = +weight.value;
+
+    if (!name) {
+        alert("Enter exercise name");
+        return;
+    }
+
+    todayExercises.push({
+        name,
+        sets: s,
+        reps: r,
+        weight: w
+    });
+
+    exerciseHint.innerText =
+        exerciseGuide[name] || "No guide available. Ask trainer.";
+
+    sets.value = reps.value = weight.value = "";
+}
+
+function save() {
+    saveDaily({
+        money:+money.value,
+        study:+study.value,
+        gym:+gym.value,
+        steps:+steps.value,
+        exercises: todayExercises
+    });
+
+    todayExercises = [];
+    exerciseHint.innerText = "";
+    alert("Daily activity saved");
+}
+</script>
+
+
+</body>
+</html>

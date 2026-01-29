@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | Life Tracker</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Google Identity -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>Login to Life Tracker</h2>
+
+    <!-- Google Login -->
+    <div id="g_id_onload"
+         data-client_id="YOUR_GOOGLE_CLIENT_ID"
+         data-callback="handleGoogleLogin">
+    </div>
+
+    <div class="g_id_signin" data-size="large"></div>
+
+    <!-- Facebook (UI only) -->
+    <button class="fb-btn" onclick="alert('Register Facebook App to enable')">
+        Continue with Facebook
+    </button>
+
+    <!-- Guest -->
+    <button class="guest-btn" onclick="guestLogin()">
+        Continue as Guest
+    </button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
