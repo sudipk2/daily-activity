@@ -67,17 +67,60 @@
         </p>
     </div>
 
-    <div class="card">
-        <h3>Your Profile</h3>
-        <p><strong>Name:</strong> <span id="pName">—</span></p>
-        <p><strong>Age:</strong> <span id="pAge">—</span></p>
-        <p><strong>Goal:</strong> <span id="pGoal">—</span></p>
-    </div>
 
 </div>
 
 <!-- LOAD CORE LOGIC -->
 <script src="js/app.js"></script>
+<script>
+const formCard = document.getElementById("profileFormCard");
+const viewCard = document.getElementById("profileViewCard");
+
+let profile = JSON.parse(localStorage.getItem(PROFILE_KEY));
+
+if (profile) {
+    showProfile(profile);
+}
+
+function saveProfile() {
+    profile = {
+        name: name.value,
+        age: age.value,
+        gender: gender.value,
+        height: height.value,
+        weight: weight.value,
+        activity: activity.value,
+        goal: goal.value
+    };
+
+    if (!profile.name || !profile.age) {
+        alert("Name and age are required");
+        return;
+    }
+
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    showProfile(profile);
+}
+
+function showProfile(p) {
+    formCard.style.display = "none";
+    viewCard.style.display = "block";
+
+    vName.innerText = p.name;
+    vAge.innerText = p.age;
+    vGender.innerText = p.gender;
+    vHeight.innerText = p.height;
+    vWeight.innerText = p.weight;
+    vActivity.innerText = p.activity;
+    vGoal.innerText = p.goal;
+}
+
+function editProfile() {
+    formCard.style.display = "block";
+    viewCard.style.display = "none";
+}
+</script>
+
 
 <!-- STEP 5: ASK PERSONAL DETAILS (RUNS ONLY ONCE PER USER) -->
 <script>
@@ -95,11 +138,6 @@
 </div>
 
 
-
-/* ---------- DISPLAY PROFILE ---------- */
-document.getElementById("pName").innerText = profile.name || "—";
-document.getElementById("pAge").innerText = profile.age || "—";
-document.getElementById("pGoal").innerText = profile.goal || "—";
 
 /* ---------- OPTIONAL WELCOME TEXT ---------- */
 document.getElementById("welcomeText").innerText =
