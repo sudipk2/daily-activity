@@ -3,103 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <title>Login | LifeTracker</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            background: linear-gradient(135deg, #2563eb, #1e40af);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: Arial, sans-serif;
-        }
 
-        .login-box {
-            background: #ffffff;
-            padding: 40px;
-            width: 350px;
-            border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-            text-align: center;
-        }
-
-        .login-box h2 {
-            margin-bottom: 20px;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            margin-top: 10px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            font-size: 15px;
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 15px;
-            border: none;
-            border-radius: 6px;
-            background: #2563eb;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #1e40af;
-        }
-
-        .guest {
-            background: #6b7280;
-        }
-
-        .guest:hover {
-            background: #4b5563;
-        }
-
-        .note {
-            font-size: 12px;
-            color: #555;
-            margin-top: 15px;
-        }
-    </style>
+    <!-- CONNECT GLOBAL CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
-<div class="login-box">
-    <h2>LifeTracker Login</h2>
-<input type="email" id="email" placeholder="Enter Gmail">
-<input type="password" id="password" placeholder="Password">
+<!-- IMPORTANT: class="login-page" is REQUIRED -->
+<body class="login-page">
 
-<button onclick="login()">Login</button>
+    <div class="login-box">
+        <h2>LifeTracker Login</h2>
 
-<script>
-function login() {
-    const email = email.value.trim();
-    const pass = password.value;
+        <input
+            type="email"
+            id="emailInput"
+            placeholder="Enter Gmail address"
+        >
 
-    if (!email.endsWith("@gmail.com")) {
-        alert("Only Gmail addresses allowed");
-        return;
-    }
+        <input
+            type="password"
+            id="passwordInput"
+            placeholder="Password (min 6 characters)"
+        >
 
-    if (pass.length < 6) {
-        alert("Password must be at least 6 characters");
-        return;
-    }
+        <button onclick="login()">Login</button>
 
-    // ❌ NOT REAL AUTH
-    localStorage.setItem("loggedInUser", email);
-    window.location.href = "dashboard.html";
-}
-</script>
+        <p class="note">
+            Demo login — Gmail format only
+        </p>
+    </div>
 
-  
-</script>
+    <!-- LOGIN LOGIC (NO app.js HERE) -->
+    <script>
+        function login() {
+            const email =
+                document.getElementById("emailInput").value.trim();
+
+            const password =
+                document.getElementById("passwordInput").value;
+
+            if (!email.endsWith("@gmail.com")) {
+                alert("Only Gmail addresses are allowed");
+                return;
+            }
+
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters");
+                return;
+            }
+
+            // ✅ SESSION SET (CRITICAL)
+            localStorage.setItem("loggedInUser", email);
+
+            // Redirect after successful login
+            window.location.href = "dashboard.html";
+        }
+    </script>
 
 </body>
 </html>
