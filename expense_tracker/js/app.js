@@ -1,6 +1,23 @@
-// ---------- STORAGE ----------
-let dailyData = JSON.parse(localStorage.getItem("dailyData")) || [];
-let weeklyData = JSON.parse(localStorage.getItem("weeklyData")) || [];
+
+// ---------- USER SESSION ----------
+const currentUser = localStorage.getItem("loggedInUser");
+
+if (!currentUser) {
+    window.location.href = "login.html";
+}
+
+// ---------- USER-SCOPED STORAGE KEYS ----------
+const DAILY_KEY = `user_${currentUser}_dailyData`;
+const WEEKLY_KEY = `user_${currentUser}_weeklyData`;
+const PROFILE_KEY = `user_${currentUser}_profile`;
+
+// ---------- LOAD USER DATA ----------
+let dailyData = JSON.parse(localStorage.getItem(DAILY_KEY)) || [];
+let weeklyData = JSON.parse(localStorage.getItem(WEEKLY_KEY)) || [];
+if (!document.getElementById("archive")) {
+   // not on archive page → do nothing
+   return;
+}
 
 // ---------- GYM EXERCISE MAP ----------
 const gymExercises = {
@@ -22,7 +39,8 @@ function saveDaily(data) {
         exercises: data.exercises || []
     });
 
-    localStorage.setItem("dailyData", JSON.stringify(dailyData));
+   localStorage.setItem(DAILY_KEY, JSON.stringify(dailyData));
+
 
     if (dailyData.length === 7) {
         archiveWeek();
@@ -42,7 +60,8 @@ function archiveWeek() {
     };
 
     weeklyData.push(week);
-    localStorage.setItem("weeklyData", JSON.stringify(weeklyData));
+    localStorage.setItem(weeklyData, JSON.stringify(weeklyData));
+
 
     dailyData = [];
     localStorage.setItem("dailyData", JSON.stringify(dailyData));

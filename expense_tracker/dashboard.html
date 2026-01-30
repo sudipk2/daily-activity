@@ -1,29 +1,110 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Dashboard | LifeTracker</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <title>Dashboard | LifeTracker</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<!-- NAVBAR -->
 <nav class="navbar">
-  <div class="logo">LifeTracker</div>
-  <ul>
-    <li><a href="dashboard.html">Dashboard</a></li>
-    <li><a href="daily.html">Daily</a></li>
-    <li><a href="weekly.html">Weekly</a></li>
-    <li><a href="progress.html">Progress</a></li>
-    <li><a href="gym.html">Gym</a></li>
-
-  </ul>
+    <div class="logo">LifeTracker</div>
+    <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="daily.html">Daily</a></li>
+        <li><a href="gym.html">Gym</a></li>
+        <li><a href="archive.html">Archive</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
 </nav>
 
+<!-- MAIN CONTENT -->
 <div class="container">
-  <div class="card">
-    <h2>Welcome Back</h2>
-    <p>Your personal life dashboard.</p>
-  </div>
+  <div class="card" id="profileFormCard">
+    <h3>Personal Profile</h3>
+
+    <label>Name</label>
+    <input id="name" type="text">
+
+    <label>Age</label>
+    <input id="age" type="number">
+
+    <label>Gender</label>
+    <select id="gender">
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+    </select>
+
+    <label>Height (cm)</label>
+    <input id="height" type="number">
+
+    <label>Weight (kg)</label>
+    <input id="weight" type="number">
+
+    <label>Activity Level</label>
+    <select id="activity">
+        <option>Sedentary</option>
+        <option>Lightly Active</option>
+        <option>Active</option>
+        <option>Very Active</option>
+    </select>
+
+    <label>Primary Goal</label>
+    <input id="goal" type="text" placeholder="Fitness / Study / Health">
+
+    <button onclick="saveProfile()">Save Profile</button>
 </div>
+
+
+    <div class="card">
+        <h2>Welcome to LifeTracker</h2>
+        <p id="welcomeText">
+            Track your daily life, gym activities, and weekly progress in one place.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Your Profile</h3>
+        <p><strong>Name:</strong> <span id="pName">—</span></p>
+        <p><strong>Age:</strong> <span id="pAge">—</span></p>
+        <p><strong>Goal:</strong> <span id="pGoal">—</span></p>
+    </div>
+
+</div>
+
+<!-- LOAD CORE LOGIC -->
+<script src="js/app.js"></script>
+
+<!-- STEP 5: ASK PERSONAL DETAILS (RUNS ONLY ONCE PER USER) -->
+<script>
+<div class="card" id="profileViewCard" style="display:none;">
+    <h3>Your Profile</h3>
+    <p><strong>Name:</strong> <span id="vName"></span></p>
+    <p><strong>Age:</strong> <span id="vAge"></span></p>
+    <p><strong>Gender:</strong> <span id="vGender"></span></p>
+    <p><strong>Height:</strong> <span id="vHeight"></span> cm</p>
+    <p><strong>Weight:</strong> <span id="vWeight"></span> kg</p>
+    <p><strong>Activity:</strong> <span id="vActivity"></span></p>
+    <p><strong>Goal:</strong> <span id="vGoal"></span></p>
+
+    <button onclick="editProfile()">Edit Profile</button>
+</div>
+
+
+
+/* ---------- DISPLAY PROFILE ---------- */
+document.getElementById("pName").innerText = profile.name || "—";
+document.getElementById("pAge").innerText = profile.age || "—";
+document.getElementById("pGoal").innerText = profile.goal || "—";
+
+/* ---------- OPTIONAL WELCOME TEXT ---------- */
+document.getElementById("welcomeText").innerText =
+    `Welcome back, ${profile.name || "User"}! Stay consistent and track your progress.`;
+</script>
 
 </body>
 </html>
