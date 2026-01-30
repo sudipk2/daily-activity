@@ -72,40 +72,33 @@
 
 <div class="login-box">
     <h2>LifeTracker Login</h2>
+<input type="email" id="email" placeholder="Enter Gmail">
+<input type="password" id="password" placeholder="Password">
 
-    <input type="text" id="username" placeholder="Enter username or email">
-
-    <button onclick="login()">Login</button>
-    <button class="guest" onclick="guestLogin()">Continue as Guest</button>
-
-    <div class="note">
-        Same username = same saved data
-    </div>
-</div>
+<button onclick="login()">Login</button>
 
 <script>
-    /* ---------- NORMAL LOGIN ---------- */
-    function login() {
-        const username = document.getElementById("username").value.trim();
+function login() {
+    const email = email.value.trim();
+    const pass = password.value;
 
-        if (!username) {
-            alert("Please enter a username");
-            return;
-        }
-
-        // ✅ STEP C — THIS IS THE CRITICAL LINE
-        localStorage.setItem("loggedInUser", username);
-
-        window.location.href = "dashboard.html";
+    if (!email.endsWith("@gmail.com")) {
+        alert("Only Gmail addresses allowed");
+        return;
     }
 
-    /* ---------- GUEST LOGIN ---------- */
-    function guestLogin() {
-        // ✅ STEP C — GUEST ACCOUNT
-        localStorage.setItem("loggedInUser", "guest");
-
-        window.location.href = "dashboard.html";
+    if (pass.length < 6) {
+        alert("Password must be at least 6 characters");
+        return;
     }
+
+    // ❌ NOT REAL AUTH
+    localStorage.setItem("loggedInUser", email);
+    window.location.href = "dashboard.html";
+}
+</script>
+
+  
 </script>
 
 </body>
