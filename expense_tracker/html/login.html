@@ -9,28 +9,25 @@
 </head>
 
 <body class="login-page">
-    <body style="background: url('login.jpg') no-repeat center/cover;">
+    <body style="background: url('login.jpg') no-repeat center/cover;" >
 
-  
+    
 
-    <div class="login-box">
+    <div class="login-box"><th>
         <h2>LifeTracker Login</h2>
 
-        <input type="email" id="emailInput" placeholder="Enter Gmail address"><br><br>
+       <tr><p class="note">Gmail Address</p> <input type="email" id="emailInput" placeholder="Enter Gmail address"></p></tr>
 
-        <input type="password" id="passwordInput" placeholder="Password (min 6 characters)"><br><br>
+        <tr><p class="note">Password</p> <input type="password" id="passwordInput" placeholder="Password (min 6 characters)"></p></tr>
 
-        <button onclick="login()">Login</button><br><br>
+       <tr><p class="node"><button onclick="login()">Login</button></p></tr> 
+        
 
-        <hr>
+        <tr><p class="node"><button onclick="loginAsGuest()">Login as Guest</button></p></tr>
 
-        <button onclick="loginAsGuest()">Login as Guest</button><br><br>
+        <tr><p class="node"><button onclick="loginWithFacebook()">Login with Facebook</button></p></tr>
 
-        <button onclick="loginWithFacebook()">Login with Facebook</button>
-
-        <p class="note">
-            Demo login • Gmail format only
-        </p>
+        </th>
     </div>
 
     <!-- ===== LOGIN LOGIC ===== -->
