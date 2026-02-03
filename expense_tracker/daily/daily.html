@@ -1,114 +1,86 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Daily Activity</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <title>Daily Activity | LifeTracker</title>
+  <link rel="stylesheet" href="../css/daily.css">
 </head>
+
 <body>
 
 <nav class="navbar">
   <div class="logo">LifeTracker</div>
   <ul>
-    <li><a href="dashboard.html">Dashboard</a></li>
-    <li><a href="daily.html">Daily</a></li>
-    <li><a href="weekly.html">Weekly</a></li>
-    <li><a href="progress.html">Progress</a></li>
-    <li><a href="gym.html">Gym</a></li>
-
+    <li><a href="../html/dashboard.html">Dashboard</a></li>
+    <li><a class="active" href="#">Daily</a></li>
+    <li><a href="../html/progress.html">Progress</a></li>
+    <li><a href="../gym/gym.html">Gym</a></li>
   </ul>
 </nav>
 
-<div class="container">
-  <div class="card">
-    <h2>Daily Activity</h2>
+<main class="container">
 
-    <label>Money Spent (₹)</label>
-    <input id="money" type="number">
+  <!-- DAILY ACTIVITIES -->
+  <section class="card">
+    <h2>Daily Life</h2>
 
     <label>Study Time (hours)</label>
     <input id="study" type="number">
 
-    <label>Workout / Cardio (minutes)</label>
-    <input id="workout" type="number">
+    <label>Screen Time (hours)</label>
+    <input id="screen" type="number">
 
-    <h3>Gym Exercises</h3>
+    <label>Movies / Series (hours)</label>
+    <input id="movies" type="number">
 
-<label>Exercise Name</label>
-<input id="exercise" list="exerciseList" placeholder="e.g. Bench Press">
+    <label>Outdoor Games (minutes)</label>
+    <input id="outdoor" type="number">
 
-<datalist id="exerciseList">
-  <option value="Bench Press">
-  <option value="Squat">
-  <option value="Deadlift">
-  <option value="Pull Up">
-  <option value="Shoulder Press">
-  <option value="Bicep Curl">
-</datalist>
-
-<label>Sets</label>
-<input id="sets" type="number">
-
-<label>Reps</label>
-<input id="reps" type="number">
-
-<label>Weight (kg)</label>
-<input id="weight" type="number">
-
-<button type="button" onclick="addExercise()">Add Exercise</button>
-
-<div id="exerciseHint" style="margin-top:10px;color:#555;"></div>
-
-
-    <label>Steps</label>
+    <label>Steps Walked</label>
     <input id="steps" type="number">
+  </section>
 
-    <button onclick="save()">Save Today</button>
-  </div>
-</div>
+  <!-- GYM SECTION -->
+  <section class="card">
+    <h2>Workout / Gym</h2>
 
-<script src="js/app.js"></script>
-<script>
-let todayExercises = [];
+    <label>Body Part Trained</label>
+    <select id="bodyPart" onchange="loadExercises()">
+      <option value="">Select</option>
+      <option value="chest">Chest</option>
+      <option value="back">Back</option>
+      <option value="legs">Legs</option>
+      <option value="shoulders">Shoulders</option>
+      <option value="arms">Arms</option>
+      <option value="core">Core</option>
+    </select>
 
-function addExercise() {
-    const name = exercise.value;
-    const s = +sets.value;
-    const r = +reps.value;
-    const w = +weight.value;
+    <label>Exercise</label>
+    <select id="exercise" multiple size="5"></select>
 
-    if (!name) {
-        alert("Enter exercise name");
-        return;
-    }
-
-    todayExercises.push({
-        name,
-        sets: s,
-        reps: r,
-        weight: w
-    });
-
-    exerciseHint.innerText =
-        exerciseGuide[name] || "No guide available. Ask trainer.";
-
-    sets.value = reps.value = weight.value = "";
-}
-
-function save() {
-    saveDaily({
-        money:+money.value,
-        study:+study.value,
-        gym:+gym.value,
-        steps:+steps.value,
-        exercises: todayExercises
-    });
-
-    todayExercises = [];
-    exerciseHint.innerText = "";
-    alert("Daily activity saved");
-}
-</script>
+      <button type="button" onclick="addSelectedExercises()">
+  Add Selected Exercises
+     </button>
 
 
+    <label>Sets</label>
+    <input id="sets" type="number">
+
+    <label>Reps</label>
+    <input id="reps" type="number">
+
+    <label>Weight (kg)</label>
+    <input id="weight" type="number">
+
+    <button onclick="addExercise()">Add Exercise</button>
+
+    <ul id="exerciseList" class="exercise-list"></ul>
+  </section>
+
+  <button class="save-btn" onclick="saveDay()">Save Today</button>
+
+</main>
+
+<script src="../js/daily.js"></script>
 </body>
 </html>
