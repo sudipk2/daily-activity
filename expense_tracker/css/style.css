@@ -2,6 +2,8 @@
 /* ==============================
    GLOBAL RESET & VARIABLES
 ================================ */
+
+
 :root {
   --primary: #2563eb;
   --primary-dark: #1e40af;
@@ -120,14 +122,15 @@ select {
   border-radius: 10px;
   border: 1px solid var(--border);
   font-size: 15px;
-  background: #062e60;
+  background: #003f8c;
+  color:rgb(6, 233, 51);
 }
 
 input:focus,
 select:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+  box-shadow: 0 0 0 3px rgba(15, 50, 126, 0.15);
 }
 
 /* ==============================
@@ -139,7 +142,7 @@ button {
   border-radius: 10px;
   border: none;
   background: var(--primary);
-  color: rgb(48, 67, 194);
+  color: rgb(1, 6, 39);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -152,11 +155,11 @@ button:hover {
 }
 
 button.secondary {
-  background: #6b7280;
+  background: #4d5668;
 }
 
 button.secondary:hover {
-  background: #4b5563;
+  background: #505c6c;
 }
 
 button.danger {
@@ -224,7 +227,7 @@ td input[type="number"] {
 ================================ */
 canvas {
   margin-top: 20px;
-  background: #fff;
+  background: #b54343;
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px var(--border);
 }
@@ -232,29 +235,37 @@ canvas {
 /* ==============================
    LOGIN PAGE
 ================================ */
+
+.page.login-box{
+  width:320px;
+  justify-content: center;
+  align-items:center;
+  display: flex;
+}
 .login-box {
-  background: var(--card-bg);
   width: 360px;
   padding: 40px;
   border-radius: 14px;
   box-shadow: 0 25px 50px rgba(59, 8, 121, 0.2);
   text-align: center;
+  align-items: center;
 }
 
 .login-box h2 {
   margin-bottom: 20px;
-  color:#a12222
-
+  color:#4242a3;
+  alig
 }
 
 .login-box button {
   width: 100%;
-  background-color:rgb(96, 70, 96)
-  
+  background-color:rgb(32, 34, 192);
+  color: rgb(249, 249, 249);
+
 }
 
 .login-box .guest {
-  background: #2f4266;
+  background: #4633a6;
   margin-top: 25px;
 }
 
@@ -306,11 +317,9 @@ body.login-page {
 }
 
 .node{
-  background-color:#2563eb;
-  color:black;
+  color:rgb(213, 21, 21);
 }
 
 .note{
-  background-color:rgb(0,50,250);
   color:black;
 }
