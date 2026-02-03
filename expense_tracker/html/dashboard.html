@@ -1,130 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Dashboard | LifeTracker</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <title>Dashboard | LifeTracker</title>
+  <link rel="stylesheet" href="../css/dashboard.css">
 </head>
+
 <body>
 
 <!-- NAVBAR -->
 <nav class="navbar">
-    <div class="logo">LifeTracker</div>
-    <ul>
-        <li><a href="dashboard.html">Dashboard</a></li>
-        <li><a href="daily.html">Daily</a>
-        <li><a href="gym.html">Gym</a></li>
-        <li><a href="archive.html">Archive</a></li>
-        <li><a href="progress.html">Progress</a></li>
-        <li><a href="#" onclick="logout()">Logout</a></li>
-    </ul>
+  <div class="logo">LifeTracker</div>
+  <ul class="nav-links">
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="daily.html">Daily</a></li>
+    <li><a href="gym.html">Gym</a></li>
+    <li><a href="archive.html">Archive</a></li>
+    <li><a href="progress.html">Progress</a></li>
+    <li><a href="#" onclick="logout()">Logout</a></li>
+  </ul>
 </nav>
 
 <!-- MAIN CONTENT -->
-<div class="container">
-  <div class="card" id="profileFormCard">
+<main class="container">
+
+  <!-- PROFILE FORM -->
+  <section class="card" id="profileFormCard">
     <h3>Personal Profile</h3>
 
-    <label>Name</label>
-    <input id="name" type="text"><br>
+    <div class="form-group">
+      <label>Name</label>
+      <input id="name" type="text">
+    </div>
 
-    <label>Age</label>
-    <input id="age" type="number"><br>
+    <div class="form-group">
+      <label>Age</label>
+      <input id="age" type="number">
+    </div>
 
-    <label>Gender</label>
-    <select id="gender">
+    <div class="form-group">
+      <label>Gender</label>
+      <select id="gender">
         <option value="">Select</option>
         <option>Male</option>
         <option>Female</option>
         <option>Rather not say</option>
-    </select><br>
+      </select>
+    </div>
 
-    <label>Height (cm)</label>
-    <input id="height" type="number"><br>
+    <div class="form-group">
+      <label>Height (cm)</label>
+      <input id="height" type="number">
+    </div>
 
-    <label>Weight (kg)</label>
-    <input id="weight" type="number"><br>
+    <div class="form-group">
+      <label>Weight (kg)</label>
+      <input id="weight" type="number">
+    </div>
 
-    <label>Activity Level</label>
-    <select id="activity">
+    <div class="form-group">
+      <label>Activity Level</label>
+      <select id="activity">
         <option>Sedentary</option>
         <option>Lightly Active</option>
         <option>Active</option>
         <option>Very Active</option>
-    </select><br>
-
-    <label>Primary Goal</label>
-    <input id="goal" type="text" placeholder="Fitness / Study / Health">
-
-    <button onclick="saveProfile()">Save Profile</button>
-</div>
-
-
-    <div class="card">
-        <h2>Welcome to LifeTracker</h2>
-        <p id="welcomeText">
-            Track your daily life, gym activities, and weekly progress in one place.
-        </p>
+      </select>
     </div>
 
+    <div class="form-group">
+      <label>Primary Goal</label>
+      <input id="goal" type="text" placeholder="Fitness / Study / Health">
+    </div>
 
-</div>
+    <button onclick="saveProfile()">Save Profile</button>
+  </section>
 
-<!-- LOAD CORE LOGIC -->
-<script src="js/app.js"></script>
-<script>
-const formCard = document.getElementById("profileFormCard");
-const viewCard = document.getElementById("profileViewCard");
-
-let profile = JSON.parse(localStorage.getItem(PROFILE_KEY));
-
-if (profile) {
-    showProfile(profile);
-}
-
-function saveProfile() {
-    profile = {
-        name: name.value,
-        age: age.value,
-        gender: gender.value,
-        height: height.value,
-        weight: weight.value,
-        activity: activity.value,
-        goal: goal.value
-    };
-
-    if (!profile.name || !profile.age) {
-        alert("Name and age are required");
-        return;
-    }
-
-    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-    showProfile(profile);
-}
-
-function showProfile(p) {
-    formCard.style.display = "none";
-    viewCard.style.display = "block";
-
-    vName.innerText = p.name;
-    vAge.innerText = p.age;
-    vGender.innerText = p.gender;
-    vHeight.innerText = p.height;
-    vWeight.innerText = p.weight;
-    vActivity.innerText = p.activity;
-    vGoal.innerText = p.goal;
-}
-
-function editProfile() {
-    formCard.style.display = "block";
-    viewCard.style.display = "none";
-}
-</script>
-
-
-<!-- STEP 5: ASK PERSONAL DETAILS (RUNS ONLY ONCE PER USER) -->
-<script>
-<div class="card" id="profileViewCard" style="display:none;">
+  <!-- PROFILE VIEW -->
+  <section class="card" id="profileViewCard" style="display:none;">
     <h3>Your Profile</h3>
     <p><strong>Name:</strong> <span id="vName"></span></p>
     <p><strong>Age:</strong> <span id="vAge"></span></p>
@@ -134,15 +87,19 @@ function editProfile() {
     <p><strong>Activity:</strong> <span id="vActivity"></span></p>
     <p><strong>Goal:</strong> <span id="vGoal"></span></p>
 
-    <button onclick="editProfile()">Edit Profile</button>
-</div>
+    <button class="secondary" onclick="editProfile()">Edit Profile</button>
+  </section>
 
+  <!-- WELCOME CARD -->
+  <section class="card highlight">
+    <h2>Welcome to LifeTracker</h2>
+    <p id="welcomeText">
+      Track your daily life, gym activities, and weekly progress in one place.
+    </p>
+  </section>
 
+</main>
 
-/* ---------- OPTIONAL WELCOME TEXT ---------- */
-document.getElementById("welcomeText").innerText =
-    `Welcome back, ${profile.name || "User"}! Stay consistent and track your progress.`;
-</script>
-
+<script src="js/app.js"></script>
 </body>
 </html>
