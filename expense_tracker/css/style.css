@@ -249,15 +249,18 @@ canvas {
 
 .login-box h2 {
   margin-bottom: 20px;
+
 }
 
 .login-box button {
   width: 100%;
+  background-color:rgb(96, 70, 96)
+  
 }
 
 .login-box .guest {
-  background: #6b7280;
-  margin-top: 10px;
+  background: #2f4266;
+  margin-top: 25px;
 }
 
 /* ==============================
