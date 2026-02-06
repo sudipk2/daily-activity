@@ -19,14 +19,34 @@ if (!document.getElementById("archive")) {
    return;
 }
 
-// ---------- GYM EXERCISE MAP ----------
-const gymExercises = {
-  Chest: ["Bench Press", "Incline Press", "Chest Fly", "Push Ups"],
-  Back: ["Pull Up", "Lat Pulldown", "Deadlift", "Seated Row"],
-  Legs: ["Squat", "Leg Press", "Lunges", "Leg Curl"],
-  Shoulders: ["Shoulder Press", "Lateral Raise", "Front Raise"],
-  Arms: ["Bicep Curl", "Hammer Curl", "Tricep Pushdown"]
+
+const exerciseData = {
+  chest: ["Bench Press", "Push Ups", "Incline Press", "Chest Fly"],
+  back: ["Pull Ups", "Deadlift", "Lat Pulldown", "Seated Row"],
+  legs: ["Squats", "Lunges", "Leg Press", "Calf Raises"],
+  shoulders: ["Shoulder Press", "Lateral Raise", "Front Raise"],
+  arms: ["Bicep Curls", "Tricep Dips", "Hammer Curl"],
+  core: ["Plank", "Crunches", "Leg Raises", "Russian Twist"]
 };
+
+function loadExercises() {
+  const bodyPart = document.getElementById("bodyPart").value;
+  const exercisesSelect = document.getElementById("exercises");
+
+  // Clear old exercises
+  exercisesSelect.innerHTML = "";
+
+  // Load new exercises
+  if (exerciseData[bodyPart]) {
+    exerciseData[bodyPart].forEach(exercise => {
+      const option = document.createElement("option");
+      option.value = exercise;
+      option.textContent = exercise;
+      exercisesSelect.appendChild(option);
+    });
+  }
+}
+
 
 
 // ---------- DAILY SAVE ----------
