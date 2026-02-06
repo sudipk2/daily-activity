@@ -44,7 +44,7 @@
     <h2>Workout / Gym</h2>
 
     <label>Body Part Trained</label>
-    <select id="bodyPart" onchange="loadExercises()">
+    <select id="bodyPart" >
       <option value="">Select</option>
       <option value="chest">Chest</option>
       <option value="back">Back</option>
@@ -55,8 +55,60 @@
     </select>
 
     <label>Exercise</label>
-    <select id="exercise" multiple size="5"></select>
-     
+    <select id="exercise" multiple size="5">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Workout Selector</title>
+</head>
+<body>
+
+  <label>Exercises Performed (Select Multiple)</label>
+<select id="exercise" multiple size="10">
+
+  <optgroup label="Chest">
+    <option>Bench Press</option>
+    <option>Push Ups</option>
+    <option>Incline Press</option>
+    <option>Chest Fly</option>
+  </optgroup>
+
+  <optgroup label="Back">
+    <option>Pull Ups</option>
+    <option>Deadlift</option>
+    <option>Lat Pulldown</option>
+    <option>Seated Row</option>
+  </optgroup>
+
+  <optgroup label="Legs">
+    <option>Squats</option>
+    <option>Lunges</option>
+    <option>Leg Press</option>
+    <option>Calf Raises</option>
+  </optgroup>
+
+  <optgroup label="Shoulders">
+    <option>Shoulder Press</option>
+    <option>Lateral Raise</option>
+    <option>Front Raise</option>
+  </optgroup>
+
+  <optgroup label="Arms">
+    <option>Bicep Curls</option>
+    <option>Tricep Dips</option>
+    <option>Hammer Curl</option>
+  </optgroup>
+
+  <optgroup label="Core">
+    <option>Plank</option>
+    <option>Crunches</option>
+    <option>Leg Raises</option>
+    <option>Russian Twist</option>
+  </optgroup>
+
+</select>
+
 
       <button type="button" onclick="addSelectedExercises()">
   Add Selected Exercises

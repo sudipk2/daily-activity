@@ -98,3 +98,9 @@ button {
   max-width: 300px;
   margin: 0 auto 40px;
 }
+
+select {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
