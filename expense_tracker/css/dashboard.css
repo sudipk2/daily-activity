@@ -24,6 +24,7 @@ body {
   justify-content: space-between;
   align-items: center;
   background: rgba(2, 6, 23, 0.85);
+  color:rgb(35, 98, 146);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255,255,255,0.05);
 }
@@ -35,12 +36,13 @@ body {
 
 .nav-links {
   list-style: none;
+  color:#555;
   display: flex;
   gap: 22px;
 }
 
 .nav-links a {
-  color: #fff;
+  color: white;
   text-decoration: none;
   font-size: 14px;
   opacity: 0.9;
@@ -90,6 +92,9 @@ body {
 /* ---------- FORM ---------- */
 .form-group {
   margin-bottom: 16px;
+  background-color: #CFE0C3;
+  padding: 12px;
+  border-radius: 8px; 
 }
 
 label {
